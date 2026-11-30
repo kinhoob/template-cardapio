@@ -1,0 +1,440 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRASA BURGER | Smash burgers no carvão — Cardápio digital</title>
+<meta name="description" content="BRASA BURGER — cardápio digital de smash burgers, porções e milk-shakes. Monte seu pedido e envie direto pro WhatsApp da loja.">
+<meta property="og:title" content="BRASA BURGER | Cardápio digital">
+<meta property="og:description" content="Smash burgers, porções e milk-shakes. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0c0a;--bg2:#16120d;--card:#1b1611;--ink:#f5efe4;--ink2:#b7ab98;--acc:#ff5a1f;--acc2:#ffb03a;--line:rgba(245,239,228,.1);--fh:'Anton',sans-serif;--fb:'Inter Tight',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--acc);color:#fff}
+
+/* ── header ── */
+header{position:fixed;inset:0 0 auto;z-index:60;transition:background .4s,box-shadow .4s,backdrop-filter .4s}
+header.scrolled{background:rgba(14,12,10,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.hd-in{max-width:1180px;margin:0 auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:var(--fh);font-size:1.35rem;letter-spacing:.06em;display:flex;align-items:center;gap:9px}
+.logo svg{width:22px;height:22px}
+.logo em{font-style:normal;color:var(--acc)}
+.hd-nav{display:flex;gap:26px;font-size:.86rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.hd-nav a{color:var(--ink2);transition:color .25s}
+.hd-nav a:hover{color:var(--ink)}
+.cart-btn{position:relative;display:flex;align-items:center;gap:9px;background:var(--acc);color:#1a0d05;font-weight:700;font-size:.86rem;padding:10px 18px;border-radius:100px;transition:transform .25s var(--ease),box-shadow .25s}
+.cart-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px -8px rgba(255,90,31,.55)}
+.cart-btn svg{width:17px;height:17px}
+.cart-n{position:absolute;top:-6px;right:-6px;min-width:21px;height:21px;border-radius:11px;background:var(--ink);color:#161210;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px;transform:scale(0);transition:transform .3s var(--ease)}
+.cart-n.on{transform:scale(1)}
+
+/* ── hero ── */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 22px 70px;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:72% center;opacity:.62}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--bg) 26%,rgba(14,12,10,.72) 52%,rgba(14,12,10,.14) 100%),linear-gradient(to top,var(--bg) 2%,transparent 34%)}
+.hero-in{position:relative;max-width:1180px;margin:0 auto;width:100%}
+.h-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(22,18,13,.6);backdrop-filter:blur(6px);border-radius:100px;padding:7px 15px;font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:26px}
+.h-chip b{color:var(--acc2);font-weight:700}
+.h-dot{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+h1{font-family:var(--fh);font-size:clamp(3.4rem,9.5vw,7.6rem);line-height:.94;letter-spacing:.01em;text-transform:uppercase}
+h1 .fl{color:transparent;-webkit-text-stroke:1.6px var(--ink)}
+h1 .ac{color:var(--acc)}
+.hero p{max-width:430px;color:var(--ink2);font-size:1.02rem;margin:24px 0 34px}
+.hero p b{color:var(--ink);font-weight:600}
+.h-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn-a{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#1a0d05;font-weight:700;font-size:.95rem;padding:15px 30px;border-radius:100px;transition:transform .3s var(--ease),box-shadow .3s}
+.btn-a:hover{transform:translateY(-3px);box-shadow:0 14px 34px -10px rgba(255,90,31,.6)}
+.btn-a svg{width:16px;height:16px}
+.btn-b{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.92rem;padding:14px 26px;border-radius:100px;transition:border-color .3s,background .3s}
+.btn-b:hover{border-color:var(--ink2);background:rgba(245,239,228,.05)}
+.h-stats{display:flex;gap:34px;margin-top:48px}
+.h-stats div div:first-child{font-family:var(--fh);font-size:1.7rem;color:var(--acc2)}
+.h-stats div div:last-child{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+
+/* ── marquee ── */
+.marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:15px 0;position:relative;z-index:2}
+.marq-in{display:flex;gap:44px;width:max-content;animation:marq 26s linear infinite;font-family:var(--fh);font-size:1.05rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+.marq-in span{display:flex;align-items:center;gap:44px}
+.marq-in i{font-style:normal;color:var(--acc)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ── menu ── */
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sec-head{padding:88px 0 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sec-head h2{font-family:var(--fh);font-size:clamp(2.2rem,5vw,3.6rem);text-transform:uppercase;line-height:1}
+.sec-head h2 span{color:var(--acc)}
+.sec-head p{color:var(--ink2);max-width:400px;font-size:.95rem}
+.cats{position:sticky;top:64px;z-index:50;display:flex;gap:9px;overflow-x:auto;padding:13px 22px;margin:24px -22px 8px;background:rgba(14,12,10,.88);backdrop-filter:blur(12px);scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;border:1px solid var(--line);border-radius:100px;padding:9px 19px;font-size:.84rem;font-weight:600;color:var(--ink2);transition:all .3s var(--ease)}
+.cat:hover{color:var(--ink);border-color:var(--ink2)}
+.cat.on{background:var(--acc);border-color:var(--acc);color:#1a0d05}
+.msec{padding-top:44px;scroll-margin-top:130px}
+.msec-t{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.msec-t h3{font-family:var(--fh);font-size:1.55rem;letter-spacing:.05em;text-transform:uppercase}
+.msec-t small{color:var(--ink2);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
+.msec-t::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+.mi{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s,border-color .45s}
+.mi:hover{transform:translateY(-6px);border-color:rgba(255,90,31,.35);box-shadow:0 26px 50px -22px rgba(0,0,0,.8)}
+.mi-img{position:relative;aspect-ratio:1/.82;overflow:hidden;background:#221b14}
+.mi-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.mi:hover .mi-img img{transform:scale(1.07)}
+.mi-tag{position:absolute;top:12px;left:12px;background:rgba(14,12,10,.78);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:100px;padding:4px 11px;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc2)}
+.mi-body{padding:17px 17px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.mi-name{font-family:var(--fh);font-size:1.12rem;letter-spacing:.04em;text-transform:uppercase}
+.mi-desc{font-size:.84rem;color:var(--ink2);flex:1}
+.mi-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+.mi-price{font-family:var(--fh);font-size:1.18rem;color:var(--acc2)}
+.add{display:flex;align-items:center;gap:7px;background:rgba(255,90,31,.12);border:1px solid rgba(255,90,31,.4);color:var(--acc2);font-weight:700;font-size:.8rem;padding:9px 15px;border-radius:100px;transition:all .3s var(--ease)}
+.add:hover{background:var(--acc);color:#1a0d05;border-color:var(--acc)}
+.add svg{width:13px;height:13px}
+/* combos */
+.combo{grid-column:1/-1;display:flex;align-items:center;gap:20px;background:linear-gradient(105deg,rgba(255,90,31,.14),rgba(255,176,58,.05) 55%),var(--card);border:1px solid rgba(255,90,31,.3);border-radius:20px;padding:22px 24px;transition:transform .45s var(--ease),box-shadow .45s}
+.combo:hover{transform:translateY(-4px);box-shadow:0 22px 44px -20px rgba(255,90,31,.28)}
+.combo-f{flex:none;width:52px;height:52px;border-radius:16px;background:rgba(255,90,31,.16);display:flex;align-items:center;justify-content:center}
+.combo-f svg{width:26px;height:26px}
+.combo-b{flex:1;min-width:0}
+.combo-name{font-family:var(--fh);font-size:1.25rem;text-transform:uppercase;letter-spacing:.04em}
+.combo-name span{color:var(--acc)}
+.combo-desc{font-size:.86rem;color:var(--ink2);margin-top:3px}
+.combo-r{display:flex;align-items:center;gap:16px;flex:none}
+.combo-price{text-align:right}
+.combo-price s{display:block;font-size:.78rem;color:var(--ink2)}
+.combo-price b{font-family:var(--fh);font-size:1.4rem;color:var(--acc2);font-weight:400}
+/* rows */
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:16px;padding:16px 6px;border-bottom:1px dashed var(--line)}
+.row-b{flex:1;min-width:0}
+.row-name{font-weight:600;font-size:.98rem}
+.row-desc{font-size:.82rem;color:var(--ink2)}
+.row-r{display:flex;align-items:center;gap:14px;flex:none}
+.row-price{font-family:var(--fh);font-size:1.05rem;color:var(--acc2)}
+
+/* ── info ── */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;padding:70px 0 10px}
+.ic{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px}
+.ic svg{width:26px;height:26px;margin-bottom:15px}
+.ic h4{font-family:var(--fh);font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.ic p{font-size:.86rem;color:var(--ink2)}
+
+/* ── footer ── */
+footer{border-top:1px solid var(--line);margin-top:80px;background:var(--bg2)}
+.ft{max-width:1180px;margin:0 auto;padding:44px 22px 90px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+.ft .logo{font-size:1.6rem}
+.ft-note{font-size:.8rem;color:var(--ink2);max-width:520px}
+.ft-note b{color:var(--ink)}
+
+/* ── cart drawer ── */
+.ovl{position:fixed;inset:0;background:rgba(5,4,3,.66);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .4s;z-index:80}
+.ovl.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:#141009;border-left:1px solid var(--line);z-index:90;transform:translateX(102%);transition:transform .55s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dr-h{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dr-h h3{font-family:var(--fh);font-size:1.3rem;text-transform:uppercase;letter-spacing:.05em}
+.dr-x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:all .3s}
+.dr-x:hover{border-color:var(--ink2);transform:rotate(90deg)}
+.dr-x svg{width:15px;height:15px}
+.dr-list{flex:1;overflow-y:auto;padding:10px 24px}
+.dr-empty{text-align:center;color:var(--ink2);padding:60px 20px;font-size:.92rem}
+.dr-empty svg{width:44px;height:44px;margin:0 auto 14px;opacity:.5}
+.ci{display:flex;gap:13px;padding:15px 0;border-bottom:1px dashed var(--line);animation:ciIn .45s var(--ease)}
+@keyframes ciIn{from{opacity:0;transform:translateY(10px)}}
+.ci-img{flex:none;width:60px;height:60px;border-radius:13px;object-fit:cover;background:#221b14}
+.ci-b{flex:1;min-width:0}
+.ci-n{font-weight:600;font-size:.9rem}
+.ci-p{font-size:.8rem;color:var(--acc2);font-weight:600;margin-top:2px}
+.ci-q{display:flex;align-items:center;gap:11px;margin-top:8px}
+.qb{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;transition:all .25s}
+.qb:hover{border-color:var(--acc);color:var(--acc2)}
+.ci-q span{font-weight:700;font-size:.88rem;min-width:16px;text-align:center}
+.ci-t{font-family:var(--fh);font-size:.95rem;color:var(--ink);align-self:center}
+.dr-f{border-top:1px solid var(--line);padding:18px 24px 22px;background:#100d08}
+.dr-f input,.dr-f textarea{width:100%;background:#1b1611;border:1px solid var(--line);border-radius:13px;color:var(--ink);font-family:var(--fb);font-size:.88rem;padding:11px 14px;margin-bottom:9px;outline:none;transition:border-color .3s;resize:none}
+.dr-f input:focus,.dr-f textarea:focus{border-color:rgba(255,90,31,.5)}
+.dr-tot{display:flex;justify-content:space-between;align-items:baseline;margin:7px 0 14px}
+.dr-tot span{font-size:.85rem;color:var(--ink2);letter-spacing:.1em;text-transform:uppercase}
+.dr-tot b{font-family:var(--fh);font-size:1.6rem;color:var(--acc2);font-weight:400}
+.wa-send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#22c15e;color:#06130b;font-weight:700;font-size:.95rem;padding:15px;border-radius:100px;transition:transform .3s var(--ease),box-shadow .3s}
+.wa-send:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(34,193,94,.5)}
+.wa-send svg{width:18px;height:18px}
+.dr-clear{display:block;margin:11px auto 0;font-size:.8rem;color:var(--ink2);text-decoration:underline;transition:color .3s}
+.dr-clear:hover{color:var(--ink)}
+
+/* floating cart (mobile) */
+.fab{position:fixed;left:16px;right:16px;bottom:16px;z-index:70;display:none;align-items:center;justify-content:space-between;background:var(--acc);color:#1a0d05;border-radius:100px;padding:15px 22px;font-weight:700;box-shadow:0 16px 40px -10px rgba(255,90,31,.55);transform:translateY(140%);transition:transform .5s var(--ease)}
+.fab.on{transform:none}
+.fab small{display:block;font-weight:500;opacity:.75;font-size:.72rem}
+
+/* toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,140%);background:var(--ink);color:#161210;font-weight:600;font-size:.86rem;padding:12px 22px;border-radius:100px;z-index:100;transition:transform .5s var(--ease);display:flex;align-items:center;gap:9px;box-shadow:0 14px 34px -10px rgba(0,0,0,.6)}
+.toast.on{transform:translate(-50%,0)}
+.toast svg{width:15px;height:15px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv1{transition-delay:.08s}.rv2{transition-delay:.16s}.rv3{transition-delay:.24s}
+
+@media(max-width:760px){
+  .hd-nav{display:none}
+  .cart-btn span.t{display:none}
+  .cart-btn{padding:10px 13px}
+  .hero-bg img{object-position:60% center;opacity:.5}
+  .h-stats{gap:22px}
+  .combo{flex-wrap:wrap}
+  .combo-r{width:100%;justify-content:space-between}
+  .fab{display:flex}
+  .sec-head{padding-top:64px}
+  .cats{top:60px}
+}
+</style></head>
+<body>
+
+<header id="hd">
+  <div class="hd-in">
+    <a href="#top" class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-3 5-3 9a3.5 3.5 0 0 0 7 .5C17 9 19 8 19 5c2 3 3 6 3 8a10 10 0 0 1-20 0c0-5 5-8 10-11z" fill="rgba(255,90,31,.18)"/></svg>BRASA<em>BURGER</em></a>
+    <nav class="hd-nav">
+      <a href="#smash">Smash</a><a href="#combos">Combos</a><a href="#porcoes">Porções</a><a href="#doces">Bebidas & Doces</a>
+    </nav>
+    <button class="cart-btn" onclick="Cart.open()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="t">Pedido</span><span class="cart-n" id="cartN">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg"><img data-mi="hero" alt="Smash burger Brasa Burger"></div>
+  <div class="hero-in">
+    <div class="h-chip rv"><span class="h-dot"></span>Conceito de demonstração · <b>não é um restaurante real</b></div>
+    <h1><span class="rv">Smash no</span><br><span class="fl rv rv1">fogo,</span> <span class="ac rv rv1">cheddar</span><br><span class="rv rv2">no ponto.</span></h1>
+    <p class="rv rv2">Smash burgers prensados na chapa, porções crocantes e milk-shakes cremosos. <b>Monte seu pedido aqui e ele chega pronto no WhatsApp da loja.</b></p>
+    <div class="h-ctas rv rv3">
+      <a href="#smash" class="btn-a">Ver cardápio<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></a>
+      <button class="btn-b" onclick="Cart.open()">Meu pedido</button>
+    </div>
+    <div class="h-stats rv rv3">
+      <div><div>90g</div><div>blend smash</div></div>
+      <div><div>100%</div><div>na chapa</div></div>
+      <div><div>~30min</div><div>entrega</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marq"><div class="marq-in" id="marq">
+  <span>Smash burger <i>◆</i> Cheddar derretido <i>◆</i> Bacon crocante <i>◆</i> Fritas na brasa <i>◆</i> Milk-shake <i>◆</i> Pedido pelo WhatsApp <i>◆</i></span>
+  <span>Smash burger <i>◆</i> Cheddar derretido <i>◆</i> Bacon crocante <i>◆</i> Fritas na brasa <i>◆</i> Milk-shake <i>◆</i> Pedido pelo WhatsApp <i>◆</i></span>
+</div></div>
+
+<main class="wrap">
+  <div class="sec-head">
+    <h2 class="rv">O <span>cardápio</span></h2>
+    <p class="rv rv1">Escolha, ajuste as quantidades e finalize pelo WhatsApp. Sem cadastro, sem app, sem espera.</p>
+  </div>
+  <div class="cats" id="cats">
+    <button class="cat on" data-go="#smash">Smash</button>
+    <button class="cat" data-go="#combos">Combos</button>
+    <button class="cat" data-go="#porcoes">Porções</button>
+    <button class="cat" data-go="#doces">Bebidas & Doces</button>
+  </div>
+
+  <section class="msec" id="smash">
+    <div class="msec-t"><h3>Smash burgers</h3><small>prensados na chapa</small></div>
+    <div class="grid">
+      <article class="mi rv" data-id="smash" data-name="Brasa Smash" data-price="22">
+        <div class="mi-img"><img data-mi="burger-classico" alt="Brasa Smash" loading="lazy"><span class="mi-tag">O clássico</span></div>
+        <div class="mi-body"><div class="mi-name">Brasa Smash</div><p class="mi-desc">Smash 90g prensado na chapa, cheddar derretido, alface, tomate, cebola roxa e molho da casa no pão brioche.</p>
+        <div class="mi-foot"><span class="mi-price">R$ 22</span><button class="add" onclick="Cart.add(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Adicionar</button></div></div>
+      </article>
+      <article class="mi rv rv1" data-id="bacon" data-name="Duplo Bacon" data-price="32">
+        <div class="mi-img"><img data-mi="burger-bacon" alt="Duplo Bacon" loading="lazy"><span class="mi-tag">Mais pedido</span></div>
+        <div class="mi-body"><div class="mi-name">Duplo Bacon</div><p class="mi-desc">Dois smash 90g, cheddar em dobro, bacon crocante e barbecue defumado. Pra quem não tá pra brincadeira.</p>
+        <div class="mi-foot"><span class="mi-price">R$ 32</span><button class="add" onclick="Cart.add(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Adicionar</button></div></div>
+      </article>
+      <article class="mi rv rv2" data-id="chicken" data-name="Chicken Crispy" data-price="24">
+        <div class="mi-img"><img data-mi="burger-chicken" alt="Chicken Crispy" loading="lazy"><span class="mi-tag">Crocante</span></div>
+        <div class="mi-body"><div class="mi-name">Chicken Crispy</div><p class="mi-desc">Frango empanado super crocante, cole slaw fresca e maionese picante no pão de batata.</p>
+        <div class="mi-foot"><span class="mi-price">R$ 24</span><button class="add" onclick="Cart.add(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Adicionar</button></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="msec" id="combos">
+    <div class="msec-t"><h3>Combos</h3><small>burger + fritas + bebida</small></div>
+    <div class="grid">
+      <article class="combo rv" data-id="combo1" data-name="Combo Brasa" data-price="38">
+        <div class="combo-f"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-3 5-3 9a3.5 3.5 0 0 0 7 .5C17 9 19 8 19 5c2 3 3 6 3 8a10 10 0 0 1-20 0c0-5 5-8 10-11z"/></svg></div>
+        <div class="combo-b"><div class="combo-name">Combo <span>Brasa</span></div><p class="combo-desc">Brasa Smash + fritas da casa + refrigerante lata.</p></div>
+        <div class="combo-r"><div class="combo-price"><s>R$ 45</s><b>R$ 38</b></div><button class="add" onclick="Cart.add(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Adicionar</button></div>
+      </article>
+      <article class="combo rv rv1" data-id="combo2" data-name="Combo Duplo" data-price="45">
+        <div class="combo-f"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-3 5-3 9a3.5 3.5 0 0 0 7 .5C17 9 19 8 19 5c2 3 3 6 3 8a10 10 0 0 1-20 0c0-5 5-8 10-11z"/><path d="M12 22c-2-2-2-4 0-6"/></svg></div>
+        <div class="combo-b"><div class="combo-name">Combo <span>Duplo</span></div><p class="combo-desc">Duplo Bacon + fritas da casa + refrigerante lata.</p></div>
+        <div class="combo-r"><div class="combo-price"><s>R$ 55</s><b>R$ 45</b></div><button class="add" onclick="Cart.add(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Adicionar</button></div>
+      </article>
+      <article class="combo rv rv2" data-id="combo3" data-name="Combo Casal" data-price="69">
+        <div class="combo-f"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-3 5-3 9a3.5 3.5 0 0 0 7 .5C17 9 19 8 19 5c2 3 3 6 3 8a10 10 0 0 1-20 0c0-5 5-8 10-11z"/><path d="M8 14c-1 2 0 4 2 5"/></svg></div>
+        <div class="combo-b"><div class="combo-name">Combo <span>Casal</span></div><p class="combo-desc">2 Brasa Smash + fritas grande + 2 refrigerantes lata.</p></div>
+        <div class="combo-r"><div class="combo-price"><s>R$ 86</s><b>R$ 69</b></div><button class="add" onclick="Cart.add(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Adicionar</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="msec" id="porcoes">
+    <div class="msec-t"><h3>Porções</h3><small>pra dividir (ou não)</small></div>
+    <div class="grid">
+      <article class="mi rv" data-id="fritas" data-name="Fritas Brasa" data-price="18">
+        <div class="mi-img"><img data-mi="fritas" alt="Fritas Brasa" loading="lazy"><span class="mi-tag">Cheddar + bacon</span></div>
+        <div class="mi-body"><div class="mi-name">Fritas Brasa</div><p class="mi-desc">Batata frita crocante coberta com cheddar cremoso, bacon em cubos e cebolinha.</p>
+        <div class="mi-foot"><span class="mi-price">R$ 18</span><button class="add" onclick="Cart.add(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Adicionar</button></div></div>
+      </article>
+      <article class="mi rv rv1" data-id="onion" data-name="Onion Rings" data-price="16">
+        <div class="mi-img"><img data-mi="onion" alt="Onion Rings" loading="lazy"><span class="mi-tag">Crocantes</span></div>
+        <div class="mi-body"><div class="mi-name">Onion Rings</div><p class="mi-desc">Anéis de cebola empanados na hora, dourados e crocantes, com molho defumado da casa.</p>
+        <div class="mi-foot"><span class="mi-price">R$ 16</span><button class="add" onclick="Cart.add(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Adicionar</button></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="msec" id="doces">
+    <div class="msec-t"><h3>Bebidas & doces</h3><small>pra fechar</small></div>
+    <div class="grid" style="margin-bottom:18px">
+      <article class="mi rv" data-id="shake" data-name="Milk-shake Brasa" data-price="17">
+        <div class="mi-img"><img data-mi="shake" alt="Milk-shake Brasa" loading="lazy"><span class="mi-tag">Cremoso</span></div>
+        <div class="mi-body"><div class="mi-name">Milk-shake Brasa</div><p class="mi-desc">Chocolate batido na hora, chantilly e calda. Também em morango e Ovomaltine.</p>
+        <div class="mi-foot"><span class="mi-price">R$ 17</span><button class="add" onclick="Cart.add(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Adicionar</button></div></div>
+      </article>
+      <article class="mi rv rv1" data-id="brownie" data-name="Brownie Brasa" data-price="14">
+        <div class="mi-img"><img data-mi="brownie" alt="Brownie Brasa" loading="lazy"><span class="mi-tag">Quentinho</span></div>
+        <div class="mi-body"><div class="mi-name">Brownie Brasa</div><p class="mi-desc">Brownie quentinho com bola de sorvete de creme e calda de chocolate.</p>
+        <div class="mi-foot"><span class="mi-price">R$ 14</span><button class="add" onclick="Cart.add(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Adicionar</button></div></div>
+      </article>
+    </div>
+    <div class="rows rv">
+      <div class="row" data-id="refri" data-name="Refrigerante lata" data-price="6">
+        <div class="row-b"><div class="row-name">Refrigerante lata 350ml</div><div class="row-desc">Coca-Cola, Guaraná ou Fanta.</div></div>
+        <div class="row-r"><span class="row-price">R$ 6</span><button class="add" onclick="Cart.add(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Adicionar</button></div>
+      </div>
+      <div class="row" data-id="suco" data-name="Suco natural" data-price="8">
+        <div class="row-b"><div class="row-name">Suco natural 500ml</div><div class="row-desc">Laranja, maracujá ou manga, feito na hora.</div></div>
+        <div class="row-r"><span class="row-price">R$ 8</span><button class="add" onclick="Cart.add(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Adicionar</button></div>
+      </div>
+      <div class="row" data-id="agua" data-name="Água mineral" data-price="4">
+        <div class="row-b"><div class="row-name">Água mineral 500ml</div><div class="row-desc">Com ou sem gás.</div></div>
+        <div class="row-r"><span class="row-price">R$ 4</span><button class="add" onclick="Cart.add(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Adicionar</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="ic rv"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><h4>Horário</h4><p>Terça a domingo, das 18h às 23h. Retirada no balcão ou entrega no bairro.</p></div>
+    <div class="ic rv rv1"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><h4>Entrega</h4><p>Entregamos num raio de 4km. Taxa calculada no fechamento do pedido pelo WhatsApp.</p></div>
+    <div class="ic rv rv2"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><h4>Pedido direto</h4><p>O pedido montado cai direto no WhatsApp da loja, com itens, quantidades e observações.</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="ft">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="M12 2c1 4-3 5-3 9a3.5 3.5 0 0 0 7 .5C17 9 19 8 19 5c2 3 3 6 3 8a10 10 0 0 1-20 0c0-5 5-8 10-11z" fill="rgba(255,90,31,.18)"/></svg>BRASA<em>BURGER</em></div>
+    <p class="ft-note"><b>Conceito de demonstração</b> — a Brasa Burger não é um restaurante real. Site criado por <b>Marco Davi</b> como exemplo de cardápio digital com pedido pelo WhatsApp.</p>
+  </div>
+</footer>
+
+<button class="fab" id="fab" onclick="Cart.open()"><div><small id="fabN">0 itens</small><span id="fabT">R$ 0</span></div><span>Ver pedido →</span></button>
+
+<div class="ovl" id="ovl" onclick="Cart.close()"></div>
+<aside class="drawer" id="drawer" aria-label="Seu pedido">
+  <div class="dr-h"><h3>Seu pedido</h3><button class="dr-x" onclick="Cart.close()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="dr-list" id="drList"></div>
+  <div class="dr-f">
+    <input id="cName" type="text" placeholder="Seu nome (opcional)" maxlength="40">
+    <textarea id="cObs" rows="2" placeholder="Observações: ponto da carne, sem cebola, troco..."></textarea>
+    <div class="dr-tot"><span>Total</span><b id="drTot">R$ 0</b></div>
+    <button class="wa-send" onclick="Cart.send()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Enviar pedido no WhatsApp</button>
+    <button class="dr-clear" onclick="Cart.clear()">Limpar pedido</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span id="toastT">Adicionado ao pedido</span></div>
+
+<script src="menu-imgs1.js"></script>
+<script src="menu-imgs2.js"></script>
+<script>
+/* imagens embutidas */
+document.querySelectorAll('img[data-mi]').forEach(i=>{const s=(window.MI||{})[i.dataset.mi];if(s)i.src=s});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* header */
+const hd=document.getElementById('hd');
+addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>40),{passive:true});
+
+/* categorias */
+const cats=document.querySelectorAll('.cat');
+cats.forEach(c=>c.addEventListener('click',()=>document.querySelector(c.dataset.go)?.scrollIntoView({behavior:'smooth'})));
+const secs=[...document.querySelectorAll('.msec')];
+addEventListener('scroll',()=>{
+  let cur=secs[0];
+  for(const s of secs) if(s.getBoundingClientRect().top<170) cur=s;
+  cats.forEach(c=>c.classList.toggle('on',c.dataset.go==='#'+cur.id));
+},{passive:true});
+
+/* ── carrinho ── */
+const WA='5581983656583';
+const money=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');
+const Cart={
+  items:JSON.parse(localStorage.getItem('brasa_cart')||'{}'),
+  save(){localStorage.setItem('brasa_cart',JSON.stringify(this.items));this.render()},
+  add(btn){
+    const el=btn.closest('[data-id]'),id=el.dataset.id;
+    const it=this.items[id]||{name:el.dataset.name,price:+el.dataset.price,qty:0,img:(el.querySelector('img')||{}).dataset?.mi||''};
+    it.qty++;this.items[id]=it;this.save();
+    this.toast(it.name+' adicionado');
+    const n=document.getElementById('cartN');n.classList.remove('on');void n.offsetWidth;n.classList.add('on');
+  },
+  set(id,d){if(!this.items[id])return;this.items[id].qty+=d;if(this.items[id].qty<=0)delete this.items[id];this.save()},
+  clear(){this.items={};this.save()},
+  count(){return Object.values(this.items).reduce((a,i)=>a+i.qty,0)},
+  total(){return Object.values(this.items).reduce((a,i)=>a+i.qty*i.price,0)},
+  open(){document.getElementById('drawer').classList.add('on');document.getElementById('ovl').classList.add('on');document.body.style.overflow='hidden'},
+  close(){document.getElementById('drawer').classList.remove('on');document.getElementById('ovl').classList.remove('on');document.body.style.overflow=''},
+  toast(t){const el=document.getElementById('toast');document.getElementById('toastT').textContent=t;el.classList.add('on');clearTimeout(this._tt);this._tt=setTimeout(()=>el.classList.remove('on'),1900)},
+  render(){
+    const n=this.count(),tot=this.total();
+    document.getElementById('cartN').textContent=n;
+    document.getElementById('cartN').classList.toggle('on',n>0);
+    document.getElementById('fab').classList.toggle('on',n>0);
+    document.getElementById('fabN').textContent=n+(n===1?' item':' itens');
+    document.getElementById('fabT').textContent=money(tot);
+    document.getElementById('drTot').textContent=money(tot);
+    const list=document.getElementById('drList');
+    if(!n){list.innerHTML='<div class="dr-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Seu pedido tá vazio.<br>Bora de smash?</div>';return}
+    list.innerHTML=Object.entries(this.items).map(([id,i])=>`
+      <div class="ci">
+        ${i.img?`<img class="ci-img" src="${(window.MI||{})[i.img]||''}" alt="">`:''}
+        <div class="ci-b"><div class="ci-n">${i.name}</div><div class="ci-p">${money(i.price)} cada</div>
+        <div class="ci-q"><button class="qb" onclick="Cart.set('${id}',-1)">−</button><span>${i.qty}</span><button class="qb" onclick="Cart.set('${id}',1)">+</button></div></div>
+        <div class="ci-t">${money(i.price*i.qty)}</div>
+      </div>`).join('');
+  },
+  send(){
+    if(!this.count()){this.toast('Adicione algo ao pedido primeiro');return}
+    const L=['*Novo pedido — BRASA BURGER*',''];
+    Object.values(this.items).forEach(i=>L.push(`${i.qty}x ${i.name} — ${money(i.price*i.qty)}`));
+    L.push('',`*Total: ${money(this.total())}*`);
+    const nm=document.getElementById('cName').value.trim();if(nm)L.push(`Nome: ${nm}`);
+    const ob=document.getElementById('cObs').value.trim();if(ob)L.push(`Obs: ${ob}`);
+    open('https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n')),'_blank');
+  }
+};
+Cart.render();
+</script>
+</body></html>
